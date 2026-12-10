@@ -26,7 +26,7 @@ export function authenticateUser(request: Request, response: Response, next: Nex
 }
 
 export function requireAdmin(
-    _req: Request,
+    request: Request,
     response: Response,
     next: NextFunction
 ){

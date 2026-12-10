@@ -1,14 +1,16 @@
 import type { ClothingProduct } from "../data/data";
+import type { CardMode } from "../types/authTypes";
 import AdjustQuantityCounter from "./AdjustQuantityCounter";
 
 interface ItemCardProps extends ClothingProduct {
+  mode: CardMode;
   remainQuantity: number;
-  handleAdjustQuantityCounter: (
+  handleAdjustQuantityCounter?: (
     id: number,
     delta: number,
     quantity: number,
   ) => void;
-  handleAddToCheckout: (
+  handleAddToCheckout?: (
     id: number,
     image: string,
     name: string,
@@ -16,11 +18,12 @@ interface ItemCardProps extends ClothingProduct {
     userQuantity: number,
     price: number,
   ) => void;
-  handleDeleteClothesItem: (id: number) => void;
-  handleEditClothesItem: (id: number) => void;
+  handleDeleteClothesItem?: (id: number) => void;
+  handleEditClothesItem?: (id: number) => void;
 }
 
 export default function ItemCard({
+  mode,
   id,
   name,
   fit,
@@ -53,7 +56,8 @@ export default function ItemCard({
         <b>Quantity:</b> {remainQuantity}
       </p>
       <br />
-      <div>
+      {mode === "customer" 
+      && handleAdjustQuantityCounter && handleAddToCheckout && (<div>
         <AdjustQuantityCounter
           userQuantity={itemQuantity}
           quantity={remainQuantity}
@@ -76,10 +80,16 @@ export default function ItemCard({
         >
           {remainQuantity > 0 ? `Add to Checkout` : `Out of Stock`}
         </button>
-        <br />
-        <button onClick={() => handleEditClothesItem(id)}>Edit</button>
-        <button onClick={() => handleDeleteClothesItem(id)}>Delete</button>
       </div>
-    </div>
+    )}
+    {mode === "admin" && (
+            <div>
+        <br />
+        <button onClick={() => handleEditClothesItem?.(id)}>Edit</button>
+        <button onClick={() => handleDeleteClothesItem?.(id)}>Delete</button>
+      </div>
+
+    )}
+        </div>
   );
 }
