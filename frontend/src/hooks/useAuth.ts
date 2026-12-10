@@ -7,7 +7,7 @@ import type { AuthToken } from "../types/authTypes";
 export default function useAuth() {
   const navigate = useNavigate();
   // Use the same cookie name as the login form.
-  const token = Cookies.get("jwt-authorization");
+  const token = Cookies.get("jwt-authentication");
   // Return null when the cookie is missing or its contents cannot be decoded.
   const getCurrentUser = (): AuthToken | null => {
     if (!token) {
@@ -29,7 +29,7 @@ export default function useAuth() {
 
   const handleLogout = () => {
     // Remove the saved token and replace the current browser history entry.
-    Cookies.remove("jwt-authorization");
+    Cookies.remove("jwt-authentication");
     navigate("/login", { replace: true });
   };
 
